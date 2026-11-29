@@ -1,0 +1,76 @@
+:root {
+--bg: #0b0f17;
+--panel: #131a26;
+--panel-2: #182232;
+--border: #253147;
+--text: #eef2f7;
+--muted: #9aa7bd;
+--accent: #00d4ff;
+--accent-2: #3b82f6;
+--ok: #22c55e;
+--warn: #f97316;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0;
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.5;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
+header {
+border-bottom: 1px solid var(--border);
+background: var(--panel);
+padding: 1.25rem 0;
+}
+.brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.brand h1 { margin: 0; font-size: 1.35rem; }
+.nav-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.nav-btn, button, input, select {
+font: inherit;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: var(--panel-2);
+color: var(--text);
+padding: 0.55rem 0.8rem;
+}
+button.primary, .nav-btn.active {
+background: var(--accent-2);
+border-color: var(--accent-2);
+color: #fff;
+font-weight: 600;
+cursor: pointer;
+}
+main { padding: 1.5rem 0; }
+.panel {
+background: var(--panel);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 1rem 1.2rem;
+margin-bottom: 1rem;
+}
+.hidden { display: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.85rem; }
+.card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; }
+.ok { color: var(--ok); font-weight: 600; }
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.85);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 1rem;
+z-index: 999;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+background: var(--panel);
+border: 2px solid var(--warn);
+border-radius: 12px;
+max-width: 640px;
+width: 100%;
+padding: 1.25rem;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
