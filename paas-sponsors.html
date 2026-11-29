@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VideoCourts&trade; — PaaS Setup &amp; Sponsorship</title>
+<link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="brand">
+    <h1>VideoCourts&trade; PaaS &amp; Sponsorship</h1>
+    <span>Scoped strictly to VideoCourts&trade; deployments</span>
+  </div>
+  <nav class="nav-row" aria-label="Page navigation">
+    <a class="nav-btn" href="./index.html">Back to Court System</a>
+    <a class="nav-btn" href="#paas-tiers">PaaS Tiers</a>
+    <a class="nav-btn" href="#sponsorships">Sponsorships</a>
+    <a class="nav-btn" href="#intake-forms">Provision &amp; Sponsor Intake</a>
+  </nav>
+</div>
+</header>
+
+<main class="wrap">
+<section id="paas-tiers" class="panel">
+  <h2>PaaS Environment Setup</h2>
+  <p>Provision isolated VideoCourts&trade; virtual hearing environments with role-based access, docket lookup, hearing requests, and evidence chain tracking.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Sandbox / Pilot</h3>
+      <p>Isolated test tenant, sample docket records, camera/mic room check, and health monitoring on port 3001.</p>
+    </article>
+    <article class="card">
+      <h3>Court / Municipal PaaS</h3>
+      <p>Dedicated runtime instance, participant roles (judge, clerk, attorney, witness, defendant), and audit logs.</p>
+    </article>
+    <article class="card">
+      <h3>Multi-Jurisdiction PaaS</h3>
+      <p>Tenant isolation, jurisdiction-specific rulesets, evidence hash verification, and webhook integration.</p>
+    </article>
+    <article class="card">
+      <h3>Scope &amp; Change Control</h3>
+      <p>Updates apply only to VideoCourts&trade; targets unless another repository or build is explicitly specified.</p>
+    </article>
+  </div>
+</section>
+
+<section id="sponsorships" class="panel">
+  <h2>Sponsorship &amp; Civic Access Support</h2>
+  <p>Sponsors may fund accessibility features (captioning/CART, screen-reader support), public access terminals, or open-justice infrastructure. Sponsorship never grants influence over case outcomes, dockets, or judicial rulings.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Accessibility &amp; Captioning Sponsor</h3>
+      <p>Supports real-time captions, assistive listening compatibility, and ADA/WCAG 2.1 AA readiness.</p>
+    </article>
+    <article class="card">
+      <h3>Public Access &amp; Bandwidth Sponsor</h3>
+      <p>Supports low-bandwidth hearing rooms and public kiosk readiness for remote participants.</p>
+    </article>
+    <article class="card">
+      <h3>Infrastructure &amp; Security Sponsor</h3>
+      <p>Supports encrypted transport, evidence integrity verification, and operational reliability.</p>
+    </article>
+  </div>
+</section>
+
+<section id="intake-forms" class="panel">
+  <h2>PaaS Setup &amp; Sponsorship Request</h2>
+  <form id="vcIntakeForm" onsubmit="submitPaasOrSponsor(event)">
+    <p>
+      <label for="reqType">Request Type:</label><br />
+      <select id="reqType" name="reqType" required>
+        <option value="paas-pilot">PaaS Setup — Sandbox / Pilot</option>
+        <option value="paas-court">PaaS Setup — Court / Municipal</option>
+        <option value="paas-enterprise">PaaS Setup — Multi-Jurisdiction</option>
+        <option value="sponsor-accessibility">Sponsorship — Accessibility &amp; Captioning</option>
+        <option value="sponsor-access">Sponsorship — Public Access &amp; Bandwidth</option>
+        <option value="sponsor-infra">Sponsorship — Infrastructure &amp; Security</option>
+      </select>
+    </p>
+    <p>
+      <label for="orgName">Organization / Court / Sponsor Name:</label><br />
+      <input id="orgName" name="orgName" type="text" required placeholder="e.g., District Court / Civic Sponsor" />
+    </p>
+    <p>
+      <label for="contactEmail">Contact Email:</label><br />
+      <input id="contactEmail" name="contactEmail" type="email" required placeholder="name@organization.org" />
+    </p>
+    <p>
+      <label for="jurisdiction">Jurisdiction / Notes:</label><br />
+      <textarea id="jurisdiction" name="jurisdiction" rows="4" placeholder="Target jurisdiction, hearing volume, or sponsorship details"></textarea>
+    </p>
+    <p>
+      <label>
+        <input id="agreeScopeTerms" type="checkbox" required />
+        I agree to the VideoCourts&trade; Terms of Service, Privacy Policy, and non-interference disclosure.
+      </label>
+    </p>
+    <button type="submit" class="primary">Submit Request</button>
+  </form>
+  <pre id="intakeOutput">No PaaS or sponsorship request submitted yet.</pre>
+</section>
+</main>
+
+<script>
+  ? "http://127.0.0.1:3001/api"
+  : "/api";
+
+async function submitPaasOrSponsor(event) {
+  event.preventDefault();
+  const out = document.getElementById("intakeOutput");
+  const payload = {
+    requestType: document.getElementById("reqType").value,
+    organization: document.getElementById("orgName").value.trim(),
+    email: document.getElementById("contactEmail").value.trim(),
+    notes: document.getElementById("jurisdiction").value.trim(),
+    submittedAt: new Date().toISOString()
+  };
+  const endpoint = payload.requestType.startsWith("sponsor-")
+    ? VC_API_BASE + "/sponsorships/inquiry"
+    : VC_API_BASE + "/paas/provision";
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      out.textContent = JSON.stringify(data, null, 2);
+      return;
+    }
+  } catch (_) {}
+  out.textContent = JSON.stringify({
+    status: "recorded-locally",
+    note: "Backend endpoint not yet active or unreachable; payload prepared for submission.",
+    payload: payload
+  }, null, 2);
+}
+</script>
+</body>
+</html>

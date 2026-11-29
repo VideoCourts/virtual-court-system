@@ -1,4 +1,4 @@
-# VideoCourts™
+# VideoCourts
 
 > Secure virtual court appearances. Powered by FacePrintPay biometric auth + AlfAi legal intelligence.
 
@@ -8,12 +8,12 @@
 
 ## Features
 
--  **FacePrintPay BioAuth** — fingerprint + face ID for secure appearance verification
--   **AlfAi Legal Intelligence** — doc analysis, mock trial prep, attorney referral
+- **FacePrintPay BioAuth** — fingerprint + face ID for secure appearance verification
+- **AlfAi Legal Intelligence** — doc analysis, mock trial prep, attorney referral
 - **200+ Languages** — real-time translation for global court access
--  **Mobile-First** — Android/iOS native + web
--  **E2E Encrypted** — zero-knowledge appearance records
-- 📊 **73% FTA Reduction** — verified across pilot courts
+- **Mobile-First** — Android/iOS native + web
+- **E2E Encrypted** — zero-knowledge appearance records
+- **73% FTA Reduction** — verified across pilot courts
 
 ## Pricing
 
