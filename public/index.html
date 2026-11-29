@@ -39,7 +39,15 @@
 
 <section id="view-courtroom" class="panel hidden">
   <h2>Virtual Courtroom</h2>
-  <p>Courtroom interface ready for session signaling and participant controls.</p>
+  <p id="mediaStatus">Camera and microphone idle.</p>
+  <div class="nav-row">
+    <button type="button" class="primary" onclick="startRoomMedia()">Start Camera &amp; Mic</button>
+    <button type="button" onclick="toggleCourtMic()">Toggle Mic</button>
+    <button type="button" onclick="toggleCourtCam()">Toggle Camera</button>
+  </div>
+  <div style="margin-top:0.9rem;">
+    <video id="localCourtVideo" autoplay muted playsinline style="max-width:480px;width:100%;border-radius:8px;background:#000;"></video>
+  </div>
 </section>
 
 <section id="view-evidence" class="panel hidden">

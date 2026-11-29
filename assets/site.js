@@ -1,4 +1,10 @@
-const VC_API = "/api";
+const VC_API = (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port !== "3001"
+? "http://127.0.0.1:3001/api"
+: "/api";
+
+let localMediaStream = null;
+let micEnabled = true;
+let camEnabled = true;
 
 function switchView(viewName) {
 ["overview", "courtroom", "evidence", "enrollment"].forEach((name) => {
@@ -36,7 +42,7 @@ if (res.ok) {
 }
 } catch (_) {}
 if (out) {
-out.textContent = JSON.stringify({ query: q, mode: "local-fallback", note: "Start backend/server.js on :3001 for live API" }, null, 2);
+out.textContent = JSON.stringify({ query: q, mode: "local-fallback", note: "Ensure backend/server.js is running on :3001" }, null, 2);
 }
 }
 
@@ -63,6 +69,36 @@ if (res.ok) {
 if (out) {
 out.textContent = JSON.stringify({ caseId, fullName, role, status: "queued-locally" }, null, 2);
 }
+}
+
+async function startRoomMedia() {
+const videoEl = document.getElementById("localCourtVideo");
+const statusEl = document.getElementById("mediaStatus");
+try {
+localMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+if (videoEl) videoEl.srcObject = localMediaStream;
+micEnabled = true;
+camEnabled = true;
+if (statusEl) statusEl.textContent = "Camera & microphone active";
+} catch (err) {
+if (statusEl) statusEl.textContent = "Media unavailable: " + (err && err.message ? err.message : "permission denied");
+}
+}
+
+function toggleCourtMic() {
+const statusEl = document.getElementById("mediaStatus");
+if (!localMediaStream) return;
+micEnabled = !micEnabled;
+localMediaStream.getAudioTracks().forEach((t) => { t.enabled = micEnabled; });
+if (statusEl) statusEl.textContent = "Mic: " + (micEnabled ? "ON" : "MUTED") + " | Cam: " + (camEnabled ? "ON" : "OFF");
+}
+
+function toggleCourtCam() {
+const statusEl = document.getElementById("mediaStatus");
+if (!localMediaStream) return;
+camEnabled = !camEnabled;
+localMediaStream.getVideoTracks().forEach((t) => { t.enabled = camEnabled; });
+if (statusEl) statusEl.textContent = "Mic: " + (micEnabled ? "ON" : "MUTED") + " | Cam: " + (camEnabled ? "ON" : "OFF");
 }
 
 function openRulesModal() {
