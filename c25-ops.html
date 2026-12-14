@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C25 Ops · VideoCourts™</title><style>
+body{font-family:system-ui,sans-serif;background:#090d16;color:#f8fafc;margin:0;font-size:14px}
+.bar{position:sticky;top:0;background:#0f172a;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2937}
+.tab{background:#1e293b;border:0;color:#cbd5e1;padding:6px 12px;border-radius:99px;font-weight:700;font-size:11px;cursor:pointer}
+.tab.active{background:#facc15;color:#0f172a}
+.wrap{max-width:960px;margin:20px auto;padding:0 14px}
+.pane{display:none}.pane.active{display:block}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;margin-bottom:14px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px;background:#0f172a;border:1px solid #1f2937;border-radius:8px;margin-bottom:8px}
+.ok{color:#4ade80;font-size:11px;font-weight:700}
+input,select{padding:8px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:13px}
+</style></head><body>
+<div class="bar"><strong style="color:#facc15">⚡ C25 SWARM OPS</strong><div style="display:flex;gap:6px"><button class="tab active" onclick="t('todo',this)">To-Do</button><button class="tab" onclick="t('hist',this)">History</button><button class="tab" onclick="t('wf',this)">Workflows</button><a href="/" class="tab" style="text-decoration:none">← Home</a></div></div>
+<div class="wrap">
+<div id="todo" class="pane active"><div class="card"><h3 style="margin-bottom:10px">C25 Mission To-Do Queue</h3><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><input id="in" type="text" placeholder="Add task..." style="flex:1"><select id="ag"><option>Sam White (CEO)</option><option>Cygnus Harvester</option><option>Agentik Outreach</option><option>Constellation25</option><option>Lunar27 Ops</option></select><button class="tab active" onclick="add()">+ Add</button></div><div id="list"></div></div></div>
+<div id="hist" class="pane"><div class="card"><h3 style="margin-bottom:10px">Completed Task History</h3>
+<div class="item"><div><strong>Live WebRTC Courtroom &amp; ?room=INVESTOR-DEMO-01</strong></div><span class="ok">DONE</span></div>
+<div class="item"><div><strong>Hearings Calendar (/api/calendar) &amp; .ICS Sync Fix</strong></div><span class="ok">DONE</span></div>
+<div class="item"><div><strong>Indigent Fee Waiver (Zero-Charge Hold) Intake Flow</strong></div><span class="ok">DONE</span></div>
+<div class="item"><div><strong>Business Plan, PPM ($250k SAFE) &amp; PaaS License</strong></div><span class="ok">DONE</span></div>
+<div class="item"><div><strong>Federal &amp; SLED RFP Proposals (SEC, CID, CO, MO, MA)</strong></div><span class="ok">DONE</span></div>
+<div class="item"><div><strong>videocourts.com DNS/SSL &amp; Gmail Intake Forwarding</strong></div><span class="ok">DONE</span></div>
+</div></div>
+<div id="wf" class="pane"><div class="card"><h3 style="margin-bottom:10px">Active Agent Workflows</h3>
+<div class="item"><div><strong>01 · Cygnus Lead Harvester</strong><div style="color:#94a3b8;font-size:12px">Scrapes NC certified mediators, bail agencies &amp; law firms for $499/yr Founding Partner outreach.</div></div><span class="ok">ACTIVE</span></div>
+<div class="item"><div><strong>02 · Agentik GovCon &amp; SLED Capture</strong><div style="color:#94a3b8;font-size:12px">Monitors SAM.gov, NC eVP &amp; HigherGov and compiles proposals in ~/vc-live/rfp_proposals/.</div></div><span class="ok">ACTIVE</span></div>
+<div class="item"><div><strong>03 · Alfai™ Legal Navigator</strong><div style="color:#94a3b8;font-size:12px">24/7 intake &amp; SovereignGTP bridge on videocourts.com routing leads to justice@videocourts.com.</div></div><span class="ok">LIVE</span></div>
+<div class="item"><div><strong>04 · Planetary Agents Investor Prep</strong><div style="color:#94a3b8;font-size:12px">Pre-loaded Tue Dec 15 · 11:00 AM EST walkthrough room (?room=INVESTOR-DEMO-01).</div></div><span class="ok">READY</span></div>
+</div></div></div>
+<script>
+const K="c25_td",D=[{x:"Host Tue Dec 15 11:00 AM EST walkthrough with Mrz Vegas (?room=INVESTOR-DEMO-01)",o:"Sam White (CEO)",d:false},{x:"Send $499/yr Founding Partner offer to 10 Guilford County mediators",o:"Agentik Outreach",d:false},{x:"Submit SEC Trial Courtroom Support Services capability response",o:"Constellation25",d:false},{x:"Recruit retired NC/CA Judge for Chief Judicial Advisor seat",o:"Sam White (CEO)",d:false}];
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||D}catch(e){return D}};
+const sv=l=>localStorage.setItem(K,JSON.stringify(l));
+function rd(){document.getElementById("list").innerHTML=ld().map((v,i)=>`<div class="item" style="opacity:${v.d?.5:1}"><label style="display:flex;gap:8px;flex:1;cursor:pointer"><input type="checkbox" ${v.d?"checked":""} onchange="tg(${i})"><div><div style="text-decoration:${v.d?"line-through":"none"}">${v.x}</div><small style="color:#38bdf8">${v.o}</small></div></label><button class="tab" onclick="dl(${i})">✕</button></div>`).join("")}
+function add(){const e=document.getElementById("in");if(!e.value.trim())return;const l=ld();l.unshift({x:e.value.trim(),o:document.getElementById("ag").value,d:false});sv(l);e.value="";rd()}
+function tg(i){const l=ld();l[i].d=!l[i].d;sv(l);rd()}
+function dl(i){const l=ld();l.splice(i,1);sv(l);rd()}
+function t(id,b){document.querySelectorAll(".pane").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");b.classList.add("active")}
+rd();
+</script></body></html>
